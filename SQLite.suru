@@ -19,6 +19,7 @@
 外部の「c」 を 読み込む
 「標準」 を 読み込んで 使う
 「蔵」 を 読み込んで 使う
+「十進」 を 読み込む
 
 # A value in the database: `SQL無` (NULL), `SQL数` (INTEGER or REAL), `SQL文字列` (TEXT) or `SQLバイト列` (BLOB).
 SQL値 とは SQL無 か SQL数値 の SQL数 か SQL文字値 の SQL文字列 か SQLバイト値 の SQLバイト列
@@ -316,6 +317,7 @@ DB値 を SQL値化する は SQL値
 DB無 を SQL値化する とは SQL無
 （n の DB数） を SQL値化する とは n の SQL数
 （s の DB文字列） を SQL値化する とは s の SQL文字列
+（d の DB十進） を SQL値化する とは （d を 十進内の十進文字列にする） の SQL文字列
 （b の DBバイト列） を SQL値化する とは b の SQLバイト列
 （v の DB真偽） を SQL値化する とは もし v ならば 1 の SQL数 そうでなければ 0 の SQL数
 
