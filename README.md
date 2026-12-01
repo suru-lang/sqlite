@@ -19,7 +19,7 @@ The database layer [「蔵」](https://github.com/suru-lang/db) (suru-lang/db) c
 - Fedora: `sudo dnf install sqlite-devel`
 - Windows (MSYS2 UCRT64): `pacman -S mingw-w64-ucrt-x86_64-sqlite3`. Use the UCRT64 shell with clang, lld and pkgconf (`pacman -S mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-lld mingw-w64-ucrt-x86_64-pkgconf`) and Suru 0.8.0 or later (the first release with Windows support)
 
-Suru 0.9.1 or later is required (the library writes procedures with 「以下の手順です … 以上です」 and its C functions with 「以下は外部の入出力動作です … 以上です」).
+Suru 0.9.1 or later is required (the library writes procedures with 「以下の手順です … 以上です」 and its C functions with 「以下は外部の入出力動作です … 以上です」). Version 0.5.0 and later load 「十進」 for `DB十進`, so they need the version of Suru after 0.14.0.
 
 ## Usage
 
@@ -48,7 +48,7 @@ Every name starts with `SQL` or `SQLite`. With `「SQLite」 を 読み込む`, 
 4. **Values go into 「?」.** `SQLite差込実行する` and `SQLite差込問合する` put the values (a list of `SQL値`) into the statement's 「?」 in order from the front. SQLite receives them as values, so quotes inside strings can't break the SQL. When using people's input in SQL, use these instead of joining strings with `+`.
 5. **Failures are runtime errors.** They are runtime errors with SQLite's reason, like 「SQLite で『SELEC 1』を実行するのに失敗しました(near "SELEC": syntax error)」 ("failed to run 『SELEC 1』 in SQLite (…)") (catchable with `試行する`). Prepared statements are cleaned up even on failure.
 6. **Many rows can be read.** Rows are collected by a loop at the end of a procedure, so thousands of rows don't make it deep.
-7. **The driver `SQLite駆動` for 「蔵」.** `先 を SQLite駆動 で DB開封する` (先 is a file path or `「:memory:」`) lets the functions of the database layer 「蔵」 (`DB実行する`, `DB差込問合する`, `DB行問合する`, `DB取引する` and so on) use SQLite. Changing the driver name lets the same program use another database. `DB真偽` is stored as 1 and 0 and reads back as `DB数` (`DB真偽取出する` turns it back into a truth value). `DB実行する` without values can run any number of statements separated by 「;」, like `SQLite実行する`.
+7. **The driver `SQLite駆動` for 「蔵」.** `先 を SQLite駆動 で DB開封する` (先 is a file path or `「:memory:」`) lets the functions of the database layer 「蔵」 (`DB実行する`, `DB差込問合する`, `DB行問合する`, `DB取引する` and so on) use SQLite. Changing the driver name lets the same program use another database. `DB真偽` is stored as 1 and 0 and reads back as `DB数` (`DB真偽取出する` turns it back into a truth value). `DB実行する` without values can run any number of statements separated by 「;」, like `SQLite実行する`. A `DB十進` (`DB十進にする` of 「蔵」) is stored as the TEXT of its digits, because SQLite has no exact decimal type; `DB十進取出する` reads it back with all its digits (the column type is `DBSQLite方言 で 桁 を DB十進型にする`, TEXT). A REAL column is a double and reads back as `DB数`.
 
 ## API documentation
 
